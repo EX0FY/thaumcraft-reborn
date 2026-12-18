@@ -1,1 +1,26 @@
-{"parent":"minecraft:block/cube_all","textures":{"all":"thaumcraft_reborn:block/crucible"}}
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "thaumcraft_reborn:block/crucible",
+    "metal": "thaumcraft_reborn:block/crucible"
+  },
+  "elements": [
+    {
+      "from": [2, 10, 2],
+      "to": [14, 13, 14],
+      "faces": {
+        "north": {"texture":"#metal"},
+        "south": {"texture":"#metal"},
+        "east": {"texture":"#metal"},
+        "west": {"texture":"#metal"},
+        "up": {"texture":"#metal"},
+        "down": {"texture":"#metal"}
+      }
+    },
+    {"from":[3,3,2],"to":[13,10,4],"faces":{"north":{"texture":"#metal"},"south":{"texture":"#metal"},"east":{"texture":"#metal"},"west":{"texture":"#metal"},"down":{"texture":"#metal"}}},
+    {"from":[3,3,12],"to":[13,10,14],"faces":{"north":{"texture":"#metal"},"south":{"texture":"#metal"},"east":{"texture":"#metal"},"west":{"texture":"#metal"},"down":{"texture":"#metal"}}},
+    {"from":[2,3,4],"to":[4,10,12],"faces":{"north":{"texture":"#metal"},"south":{"texture":"#metal"},"east":{"texture":"#metal"},"west":{"texture":"#metal"},"down":{"texture":"#metal"}}},
+    {"from":[12,3,4],"to":[14,10,12],"faces":{"north":{"texture":"#metal"},"south":{"texture":"#metal"},"east":{"texture":"#metal"},"west":{"texture":"#metal"},"down":{"texture":"#metal"}}},
+    {"from":[4,2,4],"to":[12,3,12],"faces":{"north":{"texture":"#metal"},"south":{"texture":"#metal"},"east":{"texture":"#metal"},"west":{"texture":"#metal"},"down":{"texture":"#metal"}}}
+  ]
+}
