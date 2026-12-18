@@ -65,5 +65,19 @@
   "message.thaumcraft_reborn.research_table.aspect_count": "Your notes contain %s discovered aspects. The aspect catalogue lists %s.",
   "message.thaumcraft_reborn.thaumonomicon.header": "Thaumonomicon — Research journal",
   "message.thaumcraft_reborn.thaumonomicon.no_research": "No research has been unlocked yet. Scan a block and visit the Research Table.",
-  "message.thaumcraft_reborn.thaumonomicon.aspects": "Discovered aspects: %s / %s"
+  "message.thaumcraft_reborn.thaumonomicon.aspects": "Discovered aspects: %s / %s",
+  "gui.thaumcraft_reborn.thaumonomicon.subtitle": "Studies of knowledge and hidden aspects",
+  "gui.thaumcraft_reborn.thaumonomicon.research": "Research",
+  "gui.thaumcraft_reborn.thaumonomicon.aspects": "Aspects",
+  "gui.thaumcraft_reborn.thaumonomicon.empty": "No entries yet.",
+  "gui.thaumcraft_reborn.thaumonomicon.no_aspects": "No aspects discovered yet.",
+  "gui.thaumcraft_reborn.thaumonomicon.locked": "????????",
+  "gui.thaumcraft_reborn.thaumonomicon.unlocked": "RESEARCHED",
+  "gui.thaumcraft_reborn.thaumonomicon.not_unlocked": "NOT RESEARCHED",
+  "gui.thaumcraft_reborn.thaumonomicon.requirement": "This knowledge is still hidden. Keep studying the world and discovering aspects.",
+  "gui.thaumcraft_reborn.thaumonomicon.category": "Category: %s",
+  "gui.thaumcraft_reborn.thaumonomicon.primal": "Primal aspect",
+  "gui.thaumcraft_reborn.thaumonomicon.compound": "Compound aspect",
+  "gui.thaumcraft_reborn.thaumonomicon.aspect_hint": "Scan blocks and items with the Thaumometer to expand this section.",
+  "gui.thaumcraft_reborn.category.basics": "Fundamentals"
 }
