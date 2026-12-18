@@ -79,5 +79,16 @@
   "gui.thaumcraft_reborn.thaumonomicon.primal": "Первичный аспект",
   "gui.thaumcraft_reborn.thaumonomicon.compound": "Составной аспект",
   "gui.thaumcraft_reborn.thaumonomicon.aspect_hint": "Изучайте предметы и блоки таумометром, чтобы пополнять этот раздел.",
-  "gui.thaumcraft_reborn.category.basics": "Основы"
+  "gui.thaumcraft_reborn.category.basics": "Основы",
+  "research.thaumcraft_reborn.arcane_workbench.title": "Мистический верстак",
+  "research.thaumcraft_reborn.arcane_workbench.description": "Изучение ремесла, позволяющего соединять обычные материалы с магической энергией и создавать зачарованные устройства.",
+  "research.thaumcraft_reborn.crucible.title": "Тигель",
+  "research.thaumcraft_reborn.crucible.description": "Алхимический сосуд превращает предметы в эссенцию аспектов. Здесь начинается практическая алхимия.",
+  "research.thaumcraft_reborn.infusion.title": "Инфузия",
+  "research.thaumcraft_reborn.infusion.description": "Ритуальное объединение предметов и эссенции для создания мощных магических артефактов.",
+  "research.thaumcraft_reborn.golemancy.title": "Големантия",
+  "research.thaumcraft_reborn.golemancy.description": "Создание послушных магических помощников, способных выполнять простые задачи.",
+  "gui.thaumcraft_reborn.thaumonomicon.tree_hint": "Выберите печать, чтобы прочесть запись.",
+  "gui.thaumcraft_reborn.category.alchemy": "Алхимия",
+  "gui.thaumcraft_reborn.category.artifice": "Мистическое ремесло"
 }
