@@ -3,6 +3,7 @@ package dev.exofy.thaumcraft;
 import dev.exofy.thaumcraft.aspect.AspectRegistry;
 import dev.exofy.thaumcraft.registry.ModItems;
 import dev.exofy.thaumcraft.research.ScanCatalog;
+import dev.exofy.thaumcraft.research.ResearchRegistry;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
@@ -23,6 +24,7 @@ public final class ThaumcraftReborn implements ModInitializer {
     public void onInitialize() {
         AspectRegistry.initialize();
         ScanCatalog.initialize();
+        ResearchRegistry.initialize();
         ModItems.initialize();
         LOGGER.info("Thaumcraft Reborn {} initialized.", "0.2.0");
     }
