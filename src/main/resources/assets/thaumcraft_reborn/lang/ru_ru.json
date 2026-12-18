@@ -46,5 +46,9 @@
   "aspect.thaumcraft_reborn.tutamen": "Тутамен",
   "aspect.thaumcraft_reborn.fabrico": "Фабрико",
   "aspect.thaumcraft_reborn.pannus": "Паннус",
-  "aspect.thaumcraft_reborn.machina": "Махина"
+  "aspect.thaumcraft_reborn.machina": "Махина",
+  "item.thaumcraft_reborn.thaumometer": "Таумометр",
+  "message.thaumcraft_reborn.scan.no_aspects": "Не удалось обнаружить аспекты.",
+  "message.thaumcraft_reborn.scan.already_known": "Этот аспект уже изучен.",
+  "message.thaumcraft_reborn.scan.discovered": "Открыт аспект: %s"
 }
