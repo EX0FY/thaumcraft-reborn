@@ -20,7 +20,7 @@ public final class ThaumonomiconScreen extends Screen {
                               String firstComponentKey, String secondComponentKey) {}
 
     private static final int PANEL_WIDTH = 340;
-    private static final int PANEL_HEIGHT = 250;
+    private static final int PANEL_HEIGHT = 270;
     private static final int VISIBLE_ROWS = 6;
 
     private final List<ResearchEntry> research;
@@ -162,7 +162,7 @@ public final class ThaumonomiconScreen extends Screen {
         }
         context.drawText(textRenderer,
                 Text.translatable("gui.thaumcraft_reborn.thaumonomicon.tree_hint"),
-                x + 6, y + 176, 0xFF6A5036, false);
+                x + 6, y + 186, 0xFF6A5036, false);
     }
 
     private void drawCategoryFilters(DrawContext context, int x, int y) {
