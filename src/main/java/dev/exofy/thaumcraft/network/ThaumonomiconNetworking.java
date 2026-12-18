@@ -2,6 +2,7 @@ package dev.exofy.thaumcraft.network;
 
 import dev.exofy.thaumcraft.aspect.Aspect;
 import dev.exofy.thaumcraft.aspect.AspectRegistry;
+import dev.exofy.thaumcraft.aspect.AspectCombinationRegistry;
 import dev.exofy.thaumcraft.research.ResearchRegistry;
 import dev.exofy.thaumcraft.research.ThaumcraftKnowledgeState;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
@@ -34,6 +35,11 @@ public final class ThaumonomiconNetworking {
             buf.writeInt(aspect.color());
             buf.writeBoolean(aspect.primal());
             buf.writeBoolean(knowledge.knows(player.getUuid(), aspect.id()));
+            var recipe = AspectCombinationRegistry.all().stream()
+                    .filter(combination -> combination.result().equals(aspect.id()))
+                    .findFirst().orElse(null);
+            buf.writeString(recipe == null ? "" : AspectRegistry.get(recipe.first()).translationKey());
+            buf.writeString(recipe == null ? "" : AspectRegistry.get(recipe.second()).translationKey());
         }
         ServerPlayNetworking.send(player, OPEN_SCREEN, buf);
     }
