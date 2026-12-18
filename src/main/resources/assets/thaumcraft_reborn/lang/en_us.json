@@ -89,6 +89,10 @@
   "research.thaumcraft_reborn.golemancy.title": "Golemancy",
   "research.thaumcraft_reborn.golemancy.description": "The art of creating obedient magical assistants capable of performing simple tasks.",
   "gui.thaumcraft_reborn.thaumonomicon.tree_hint": "Select a seal to read its entry.",
+  "gui.thaumcraft_reborn.thaumonomicon.filter.all": "All",
+  "gui.thaumcraft_reborn.thaumonomicon.filter.basics": "Base",
+  "gui.thaumcraft_reborn.thaumonomicon.filter.alchemy": "Alch.",
+  "gui.thaumcraft_reborn.thaumonomicon.filter.artifice": "Art." ,
   "gui.thaumcraft_reborn.category.alchemy": "Alchemy",
   "gui.thaumcraft_reborn.category.artifice": "Artifice"
 }
