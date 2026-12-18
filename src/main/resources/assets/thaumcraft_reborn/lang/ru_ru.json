@@ -60,5 +60,7 @@
   "block.thaumcraft_reborn.arcane_workbench": "Мистический верстак",
   "block.thaumcraft_reborn.research_table": "Исследовательский стол",
   "block.thaumcraft_reborn.crucible": "Тигель",
-  "itemGroup.thaumcraft_reborn.thaumcraft": "Таумкрафт"
+  "itemGroup.thaumcraft_reborn.thaumcraft": "Таумкрафт",
+  "message.thaumcraft_reborn.research_table.need_scan": "Сначала изучите любой аспект с помощью таумометра.",
+  "message.thaumcraft_reborn.research_table.aspect_count": "В ваших записях %s открытых аспектов. В каталоге зарегистрировано: %s."
 }
