@@ -46,5 +46,9 @@
   "aspect.thaumcraft_reborn.tutamen": "Tutamen",
   "aspect.thaumcraft_reborn.fabrico": "Fabrico",
   "aspect.thaumcraft_reborn.pannus": "Pannus",
-  "aspect.thaumcraft_reborn.machina": "Machina"
+  "aspect.thaumcraft_reborn.machina": "Machina",
+  "item.thaumcraft_reborn.thaumometer": "Thaumometer",
+  "message.thaumcraft_reborn.scan.no_aspects": "No aspects could be identified.",
+  "message.thaumcraft_reborn.scan.already_known": "You already understand this aspect.",
+  "message.thaumcraft_reborn.scan.discovered": "Discovered: %s"
 }
