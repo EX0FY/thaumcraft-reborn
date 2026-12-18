@@ -25,6 +25,9 @@ public final class ThaumonomiconNetworking {
             buf.writeString(research.category());
             buf.writeString(research.titleKey());
             buf.writeString(research.descriptionKey());
+            buf.writeString(research.parentId());
+            buf.writeVarInt(research.gridX());
+            buf.writeVarInt(research.gridY());
             buf.writeBoolean(knowledge.hasResearch(player.getUuid(), research.id()));
         }
 
