@@ -142,7 +142,7 @@ public final class ThaumonomiconScreen extends Screen {
             Text nodeLabel = entry.unlocked()
                     ? Text.translatable(entry.titleKey())
                     : Text.literal("???");
-            Text compactLabel = textRenderer.trimToWidth(nodeLabel, 46);
+            Text compactLabel = Text.literal(textRenderer.trimToWidth(nodeLabel.getString(), 46));
             context.drawCenteredTextWithShadow(textRenderer, compactLabel,
                     nodeX + 9, nodeY + 20,
                     entry.unlocked() ? 0xFF493323 : 0xFF766B5B);
