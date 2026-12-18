@@ -1,0 +1,239 @@
+package dev.exofy.thaumcraft.client;
+
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
+
+import java.util.List;
+
+/**
+ * Parchment-and-brass research journal inspired by Thaumcraft's Thaumonomicon.
+ * The server supplies all progress; this screen only presents and navigates it.
+ */
+public final class ThaumonomiconScreen extends Screen {
+    public record ResearchEntry(String id, String category, String titleKey,
+                                String descriptionKey, boolean unlocked) {}
+    public record AspectEntry(String id, String translationKey, int color,
+                              boolean primal, boolean discovered) {}
+
+    private static final int PANEL_WIDTH = 340;
+    private static final int PANEL_HEIGHT = 232;
+    private static final int VISIBLE_ROWS = 6;
+
+    private final List<ResearchEntry> research;
+    private final List<AspectEntry> aspects;
+    private int selectedTab;
+    private int selectedIndex;
+    private int scrollOffset;
+
+    public ThaumonomiconScreen(List<ResearchEntry> research, List<AspectEntry> aspects) {
+        super(Text.translatable("item.thaumcraft_reborn.thaumonomicon"));
+        this.research = List.copyOf(research);
+        this.aspects = List.copyOf(aspects);
+    }
+
+    @Override
+    public boolean shouldPause() {
+        return false;
+    }
+
+    @Override
+    protected void init() {
+        clampSelection();
+    }
+
+    private void clampSelection() {
+        int size = selectedTab == 0 ? research.size() : aspects.size();
+        if (size == 0) selectedIndex = 0;
+        else selectedIndex = Math.max(0, Math.min(selectedIndex, size - 1));
+        scrollOffset = Math.max(0, Math.min(scrollOffset, Math.max(0, size - VISIBLE_ROWS)));
+    }
+
+    @Override
+    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+        renderBackground(context);
+        int left = (width - PANEL_WIDTH) / 2;
+        int top = (height - PANEL_HEIGHT) / 2;
+
+        // A layered, aged-paper frame with dark leather edging and brass rules.
+        context.fill(left - 5, top - 5, left + PANEL_WIDTH + 5, top + PANEL_HEIGHT + 5, 0xFF211713);
+        context.fill(left - 2, top - 2, left + PANEL_WIDTH + 2, top + PANEL_HEIGHT + 2, 0xFF9A713F);
+        context.fill(left, top, left + PANEL_WIDTH, top + PANEL_HEIGHT, 0xFFE0C995);
+        context.fill(left + 3, top + 3, left + PANEL_WIDTH - 3, top + PANEL_HEIGHT - 3, 0xFFB99A68);
+        context.fill(left + 6, top + 6, left + PANEL_WIDTH - 6, top + PANEL_HEIGHT - 6, 0xFFE8D8AD);
+
+        context.drawCenteredTextWithShadow(textRenderer, Text.literal("THAUMONOMICON")
+                .formatted(Formatting.DARK_PURPLE, Formatting.BOLD), left + PANEL_WIDTH / 2, top + 10, 0xFFF2DCA8);
+        context.drawCenteredTextWithShadow(textRenderer, Text.translatable("gui.thaumcraft_reborn.thaumonomicon.subtitle")
+                .formatted(Formatting.DARK_BROWN), left + PANEL_WIDTH / 2, top + 24, 0xFF493323);
+
+        drawTab(context, left + 12, top + 39, 104, "gui.thaumcraft_reborn.thaumonomicon.research", selectedTab == 0);
+        drawTab(context, left + 121, top + 39, 104, "gui.thaumcraft_reborn.thaumonomicon.aspects", selectedTab == 1);
+
+        int listLeft = left + 12;
+        int listTop = top + 64;
+        int listRight = left + 145;
+        int detailLeft = left + 153;
+        int detailRight = left + PANEL_WIDTH - 12;
+        context.fill(listLeft, listTop, listRight, top + PANEL_HEIGHT - 13, 0xFF6D5135);
+        context.fill(listLeft + 2, listTop + 2, listRight - 2, top + PANEL_HEIGHT - 15, 0xFFD4BD8E);
+        context.fill(detailLeft, listTop, detailRight, top + PANEL_HEIGHT - 13, 0xFF6D5135);
+        context.fill(detailLeft + 2, listTop + 2, detailRight - 2, top + PANEL_HEIGHT - 15, 0xFFE9D9B4);
+
+        if (selectedTab == 0) drawResearchList(context, listLeft, listTop);
+        else drawAspectList(context, listLeft, listTop);
+        drawDetails(context, detailLeft + 8, listTop + 8, detailRight - 8);
+        super.render(context, mouseX, mouseY, delta);
+    }
+
+    private void drawTab(DrawContext context, int x, int y, int w, String key, boolean active) {
+        int color = active ? 0xFF4A2C50 : 0xFF795B3D;
+        context.fill(x, y, x + w, y + 20, 0xFF3B281D);
+        context.fill(x + 1, y + 1, x + w - 1, y + 19, color);
+        context.drawCenteredTextWithShadow(textRenderer, Text.translatable(key)
+                .formatted(active ? Formatting.YELLOW : Formatting.WHITE), x + w / 2, y + 6, 0xFFFFFFFF);
+    }
+
+    private void drawResearchList(DrawContext context, int x, int y) {
+        if (research.isEmpty()) {
+            context.drawText(textRenderer, Text.translatable("gui.thaumcraft_reborn.thaumonomicon.empty")
+                    .formatted(Formatting.DARK_GRAY), x + 7, y + 12, 0xFF443322, false);
+            return;
+        }
+        for (int row = 0; row < VISIBLE_ROWS; row++) {
+            int index = scrollOffset + row;
+            if (index >= research.size()) break;
+            ResearchEntry entry = research.get(index);
+            int rowY = y + 6 + row * 24;
+            if (row > 0) context.fill(x + 12, rowY - 5, x + 18, rowY + 1, 0xFF8A6A3F);
+            boolean selected = index == selectedIndex;
+            if (selected) context.fill(x + 4, rowY - 3, x + 129, rowY + 17, 0x88724A35);
+            int node = entry.unlocked() ? 0xFF5C9B72 : 0xFF554B43;
+            context.fill(x + 8, rowY, x + 20, rowY + 12, 0xFF493222);
+            context.fill(x + 9, rowY + 1, x + 19, rowY + 11, node);
+            Text label = entry.unlocked()
+                    ? Text.translatable(entry.titleKey())
+                    : Text.translatable("gui.thaumcraft_reborn.thaumonomicon.locked");
+            context.drawText(textRenderer, label, x + 25, rowY + 2,
+                    entry.unlocked() ? 0xFF30251C : 0xFF71634E, false);
+        }
+        drawScrollHint(context, x, y, research.size());
+    }
+
+    private void drawAspectList(DrawContext context, int x, int y) {
+        List<AspectEntry> discovered = aspects.stream().filter(AspectEntry::discovered).toList();
+        if (discovered.isEmpty()) {
+            context.drawText(textRenderer, Text.translatable("gui.thaumcraft_reborn.thaumonomicon.no_aspects")
+                    .formatted(Formatting.DARK_GRAY), x + 7, y + 12, 0xFF443322, false);
+            return;
+        }
+        for (int row = 0; row < VISIBLE_ROWS; row++) {
+            int index = scrollOffset + row;
+            if (index >= discovered.size()) break;
+            AspectEntry entry = discovered.get(index);
+            int rowY = y + 6 + row * 24;
+            if (index == selectedIndex) context.fill(x + 4, rowY - 3, x + 129, rowY + 17, 0x88724A35);
+            context.fill(x + 8, rowY, x + 20, rowY + 12, 0xFF493222);
+            context.fill(x + 10, rowY + 2, x + 18, rowY + 10, 0xFF000000 | entry.color());
+            context.drawText(textRenderer, Text.translatable(entry.translationKey()), x + 25, rowY + 2,
+                    0xFF30251C, false);
+        }
+        drawScrollHint(context, x, y, discovered.size());
+    }
+
+    private void drawScrollHint(DrawContext context, int x, int y, int size) {
+        if (size > VISIBLE_ROWS) {
+            context.drawText(textRenderer, Text.literal((scrollOffset + 1) + "-" +
+                    Math.min(size, scrollOffset + VISIBLE_ROWS) + "/" + size),
+                    x + 7, y + 154, 0xFF6A5036, false);
+        }
+    }
+
+    private void drawDetails(DrawContext context, int x, int y, int right) {
+        if (selectedTab == 0) {
+            if (research.isEmpty()) return;
+            ResearchEntry entry = research.get(selectedIndex);
+            boolean unlocked = entry.unlocked();
+            context.drawText(textRenderer, Text.translatable(unlocked ? entry.titleKey()
+                    : "gui.thaumcraft_reborn.thaumonomicon.locked")
+                    .formatted(Formatting.DARK_PURPLE, Formatting.BOLD), x, y, 0xFF38243E, false);
+            context.fill(x, y + 15, right, y + 16, 0xFF9A784B);
+            Text status = Text.translatable(unlocked
+                    ? "gui.thaumcraft_reborn.thaumonomicon.unlocked"
+                    : "gui.thaumcraft_reborn.thaumonomicon.not_unlocked");
+            context.drawText(textRenderer, status, x, y + 23,
+                    unlocked ? 0xFF28613E : 0xFF725D43, false);
+            if (unlocked) {
+                drawWrapped(context, Text.translatable(entry.descriptionKey()), x, y + 42,
+                        right - x, 0xFF3D3023);
+                context.drawText(textRenderer, Text.translatable("gui.thaumcraft_reborn.thaumonomicon.category",
+                        Text.translatable("gui.thaumcraft_reborn.category." + entry.category())),
+                        x, y + 126, 0xFF705337, false);
+            } else {
+                drawWrapped(context, Text.translatable("gui.thaumcraft_reborn.thaumonomicon.requirement"),
+                        x, y + 42, right - x, 0xFF6B5945);
+            }
+        } else {
+            List<AspectEntry> discovered = aspects.stream().filter(AspectEntry::discovered).toList();
+            if (discovered.isEmpty()) return;
+            AspectEntry entry = discovered.get(Math.min(selectedIndex, discovered.size() - 1));
+            context.fill(x, y, x + 24, y + 24, 0xFF493222);
+            context.fill(x + 3, y + 3, x + 21, y + 21, 0xFF000000 | entry.color());
+            context.drawText(textRenderer, Text.translatable(entry.translationKey())
+                    .formatted(Formatting.DARK_PURPLE, Formatting.BOLD), x + 32, y + 7, 0xFF38243E, false);
+            context.fill(x, y + 31, right, y + 32, 0xFF9A784B);
+            context.drawText(textRenderer, Text.translatable(entry.primal()
+                    ? "gui.thaumcraft_reborn.thaumonomicon.primal"
+                    : "gui.thaumcraft_reborn.thaumonomicon.compound"),
+                    x, y + 42, 0xFF705337, false);
+            drawWrapped(context, Text.translatable("gui.thaumcraft_reborn.thaumonomicon.aspect_hint"),
+                    x, y + 62, right - x, 0xFF3D3023);
+        }
+    }
+
+    private void drawWrapped(DrawContext context, Text text, int x, int y, int maxWidth, int color) {
+        for (var line : textRenderer.wrapLines(text, maxWidth)) {
+            context.drawText(textRenderer, line, x, y, color, false);
+            y += 11;
+        }
+    }
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        int left = (width - PANEL_WIDTH) / 2;
+        int top = (height - PANEL_HEIGHT) / 2;
+        if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
+        if (mouseY >= top + 39 && mouseY < top + 59) {
+            if (mouseX >= left + 12 && mouseX < left + 116) {
+                selectedTab = 0; selectedIndex = 0; scrollOffset = 0; return true;
+            }
+            if (mouseX >= left + 121 && mouseX < left + 225) {
+                selectedTab = 1; selectedIndex = 0; scrollOffset = 0; return true;
+            }
+        }
+        if (mouseX >= left + 12 && mouseX < left + 145 &&
+                mouseY >= top + 64 && mouseY < top + PANEL_HEIGHT - 13) {
+            int row = (int) ((mouseY - (top + 70)) / 24);
+            if (row >= 0 && row < VISIBLE_ROWS) {
+                selectedIndex = scrollOffset + row;
+                clampSelection();
+                return true;
+            }
+        }
+        return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
+        int left = (width - PANEL_WIDTH) / 2;
+        int top = (height - PANEL_HEIGHT) / 2;
+        if (mouseX >= left + 12 && mouseX < left + 145 &&
+                mouseY >= top + 64 && mouseY < top + PANEL_HEIGHT - 13) {
+            scrollOffset -= (int) Math.signum(verticalAmount);
+            clampSelection();
+            return true;
+        }
+        return super.mouseScrolled(mouseX, mouseY, horizontalAmount, verticalAmount);
+    }
+}
