@@ -2,6 +2,7 @@ package dev.exofy.thaumcraft.registry;
 
 import dev.exofy.thaumcraft.ThaumcraftReborn;
 import dev.exofy.thaumcraft.item.ThaumometerItem;
+import dev.exofy.thaumcraft.item.ThaumonomiconItem;
 import dev.exofy.thaumcraft.block.ResearchTableBlock;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.block.AbstractBlock;
@@ -20,7 +21,7 @@ public final class ModItems {
             Registries.ITEM, ThaumcraftReborn.id("thaumometer"),
             new ThaumometerItem(new Item.Settings().maxCount(1).maxDamage(128)));
 
-    public static final Item THAUMONOMICON = registerItem("thaumonomicon");
+    public static final Item THAUMONOMICON = Registry.register(Registries.ITEM, ThaumcraftReborn.id("thaumonomicon"), new ThaumonomiconItem(new Item.Settings().maxCount(1)));
     public static final Block ARCANE_WORKBENCH = registerBlock("arcane_workbench", Blocks.OAK_PLANKS);
     public static final Block RESEARCH_TABLE = Registry.register(Registries.BLOCK, ThaumcraftReborn.id("research_table"),
             new ResearchTableBlock(AbstractBlock.Settings.copy(Blocks.SPRUCE_PLANKS).strength(2.5f)));
