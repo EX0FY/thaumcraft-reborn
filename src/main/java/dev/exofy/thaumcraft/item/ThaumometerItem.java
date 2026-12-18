@@ -3,6 +3,7 @@ package dev.exofy.thaumcraft.item;
 import dev.exofy.thaumcraft.aspect.Aspect;
 import dev.exofy.thaumcraft.aspect.AspectRegistry;
 import dev.exofy.thaumcraft.research.ScanCatalog;
+import dev.exofy.thaumcraft.research.ResearchRegistry;
 import dev.exofy.thaumcraft.research.ThaumcraftKnowledgeState;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
@@ -59,6 +60,12 @@ public final class ThaumometerItem extends Item {
         Aspect aspect = AspectRegistry.get(aspectId);
         player.sendMessage(Text.translatable("message.thaumcraft_reborn.scan.discovered",
                 Text.translatable(aspect.translationKey())).formatted(Formatting.GOLD), false);
+
+        if (knowledge.unlockResearch(player.getUuid(), ResearchRegistry.FIRST_SCAN)) {
+            player.sendMessage(Text.translatable("message.thaumcraft_reborn.research.unlocked",
+                    Text.translatable("research.thaumcraft_reborn.first_scan.title"))
+                    .formatted(Formatting.LIGHT_PURPLE), false);
+        }
         return ActionResult.CONSUME;
     }
 
