@@ -39,7 +39,7 @@ public final class ThaumcraftRebornClient implements ClientModInitializer {
         for (int i = 0; i < count; i++) {
             entries.add(new ThaumonomiconScreen.AspectEntry(
                     buf.readString(256), buf.readString(256), buf.readInt(),
-                    buf.readBoolean(), buf.readBoolean()));
+                    buf.readBoolean(), buf.readBoolean(), buf.readString(256), buf.readString(256)));
         }
         return entries;
     }
