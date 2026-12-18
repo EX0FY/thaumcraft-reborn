@@ -2,7 +2,6 @@ package dev.exofy.thaumcraft.aspect;
 
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
-import net.minecraft.nbt.NbtInt;
 import net.minecraft.nbt.NbtList;
 import net.minecraft.util.Identifier;
 
