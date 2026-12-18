@@ -21,9 +21,75 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 }
 
-processResources {
-    inputs.property "version", project.version
+// Generate small pixel-art PNG assets from source colors so binary files are reproducible.
+def generatedTextureDir = layout.buildDirectory.dir("generated/thaumcraftTextures")
+sourceSets.main.resources.srcDir(generatedTextureDir)
 
+tasks.register("generateThaumcraftTextures") {
+    outputs.dir(generatedTextureDir)
+    doLast {
+        def root = generatedTextureDir.get().asFile
+        def textureDir = new File(root, "assets/thaumcraft_reborn/textures")
+        def itemDir = new File(textureDir, "item")
+        def blockDir = new File(textureDir, "block")
+        itemDir.mkdirs()
+        blockDir.mkdirs()
+
+        def palettes = [
+            thaumometer: [0x30231d, 0x704b2b, 0x235e53, 0x4bbe9a, 0xafebbf, 0xffe27c],
+            thaumonomicon: [0x46251d, 0x76412b, 0xd cbe82, 0x2f7664, 0xdcc370],
+            arcane_workbench: [0x694327, 0x96693f, 0x412a1d, 0x315e52, 0xb18551],
+            research_table: [0x754d2c, 0xb58f5b, 0xc6b180, 0x3d7160, 0x3e2b1e],
+            crucible: [0x484d4e, 0x8e9792, 0x5e6765, 0x2d8070, 0x78847e]
+        ]
+        palettes.each { name, colors ->
+            def image = new java.awt.image.BufferedImage(16, 16, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+            for (int y = 0; y < 16; y++) {
+                for (int x = 0; x < 16; x++) {
+                    int color = colors[0]
+                    switch (name) {
+                        case "thaumometer":
+                            if (x in [2,13] || y in [2,13]) color = colors[1]
+                            if (x >= 5 && x <= 10 && y >= 5 && y <= 10) color = colors[2]
+                            if ((x-8)*(x-8)+(y-8)*(y-8) <= 8) color = ((x+y)%3==0 ? colors[4] : colors[3])
+                            if ((x==7 || x==8) && y==4) color = colors[5]
+                            break
+                        case "thaumonomicon":
+                            color = (x>=2 && x<=13 && y>=1 && y<=14) ? colors[1] : colors[0]
+                            if (x>=3 && x<=12 && y>=2 && y<=13) color = colors[2]
+                            if ((x-8)*(x-8)+(y-7)*(y-7)<=10) color = colors[3]
+                            if ((x-8)*(x-8)+(y-7)*(y-7)<=3) color = colors[4]
+                            break
+                        case "arcane_workbench":
+                            color = y<4 ? colors[1] : colors[0]
+                            if (x==0 || x==15 || y==0 || y==15) color = colors[2]
+                            if (x>=5 && x<=10 && y>=5 && y<=10) color = colors[3]
+                            if ((x+y)%7==0) color = colors[4]
+                            break
+                        case "research_table":
+                            color = y<3 ? colors[1] : colors[0]
+                            if (x>=4 && x<=11 && y>=4 && y<=11) color = colors[2]
+                            if ((x==6 || x==9 || y==6 || y==9) && x>=5 && x<=10 && y>=5 && y<=10) color = colors[3]
+                            if (x==0 || x==15 || y==0 || y==15) color = colors[4]
+                            break
+                        case "crucible":
+                            color = (y<3 && x>=2 && x<=13) ? colors[1] : colors[2]
+                            if (y>=5 && y<=11 && x>=4 && x<=11) color = colors[3]
+                            if ((x+y)%6==0 && y>=3 && y<=12 && x>=2 && x<=13) color = colors[4]
+                            break
+                    }
+                    image.setRGB(x, y, 0xff000000 | color)
+                }
+            }
+            def target = name in ["thaumometer", "thaumonomicon"] ? new File(itemDir, name + ".png") : new File(blockDir, name + ".png")
+            javax.imageio.ImageIO.write(image, "png", target)
+        }
+    }
+}
+
+processResources {
+    dependsOn tasks.named("generateThaumcraftTextures")
+    inputs.property "version", project.version
     filesMatching("fabric.mod.json") {
         expand "version": project.version
     }
