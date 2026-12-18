@@ -60,5 +60,7 @@
   "block.thaumcraft_reborn.arcane_workbench": "Arcane Workbench",
   "block.thaumcraft_reborn.research_table": "Research Table",
   "block.thaumcraft_reborn.crucible": "Crucible",
-  "itemGroup.thaumcraft_reborn.thaumcraft": "Thaumcraft"
+  "itemGroup.thaumcraft_reborn.thaumcraft": "Thaumcraft",
+  "message.thaumcraft_reborn.research_table.need_scan": "Scan an aspect with the Thaumometer before using this table.",
+  "message.thaumcraft_reborn.research_table.aspect_count": "Your notes contain %s discovered aspects. The aspect catalogue lists %s."
 }
