@@ -20,12 +20,13 @@ public final class ThaumonomiconScreen extends Screen {
                               String firstComponentKey, String secondComponentKey) {}
 
     private static final int PANEL_WIDTH = 340;
-    private static final int PANEL_HEIGHT = 232;
+    private static final int PANEL_HEIGHT = 250;
     private static final int VISIBLE_ROWS = 6;
 
     private final List<ResearchEntry> research;
     private final List<AspectEntry> aspects;
     private int selectedTab;
+    private int categoryFilter;
     private int selectedIndex;
     private int scrollOffset;
 
@@ -46,10 +47,17 @@ public final class ThaumonomiconScreen extends Screen {
     }
 
     private void clampSelection() {
-        int size = selectedTab == 0 ? research.size() : (int) aspects.stream().filter(AspectEntry::discovered).count();
+        int size = selectedTab == 0 ? visibleResearch().size() : (int) aspects.stream().filter(AspectEntry::discovered).count();
         if (size == 0) selectedIndex = 0;
         else selectedIndex = Math.max(0, Math.min(selectedIndex, size - 1));
         scrollOffset = Math.max(0, Math.min(scrollOffset, Math.max(0, size - VISIBLE_ROWS)));
+    }
+
+    private List<ResearchEntry> visibleResearch() {
+        return research.stream().filter(entry -> categoryFilter == 0
+                || (categoryFilter == 1 && entry.category().equals("basics"))
+                || (categoryFilter == 2 && entry.category().equals("alchemy"))
+                || (categoryFilter == 3 && entry.category().equals("artifice"))).toList();
     }
 
     @Override
@@ -64,6 +72,8 @@ public final class ThaumonomiconScreen extends Screen {
         context.fill(left, top, left + PANEL_WIDTH, top + PANEL_HEIGHT, 0xFFE0C995);
         context.fill(left + 3, top + 3, left + PANEL_WIDTH - 3, top + PANEL_HEIGHT - 3, 0xFFB99A68);
         context.fill(left + 6, top + 6, left + PANEL_WIDTH - 6, top + PANEL_HEIGHT - 6, 0xFFE8D8AD);
+        context.fill(left + 9, top + 8, left + 10, top + PANEL_HEIGHT - 8, 0xFFC6AD7D);
+        context.fill(left + PANEL_WIDTH - 10, top + 8, left + PANEL_WIDTH - 9, top + PANEL_HEIGHT - 8, 0xFFC6AD7D);
 
         context.drawCenteredTextWithShadow(textRenderer, Text.literal("THAUMONOMICON")
                 .formatted(Formatting.DARK_PURPLE, Formatting.BOLD), left + PANEL_WIDTH / 2, top + 10, 0xFFF2DCA8);
@@ -98,30 +108,33 @@ public final class ThaumonomiconScreen extends Screen {
     }
 
     private void drawResearchList(DrawContext context, int x, int y) {
-        if (research.isEmpty()) {
+        drawCategoryFilters(context, x, y);
+        List<ResearchEntry> visible = visibleResearch();
+        if (visible.isEmpty()) {
             context.drawText(textRenderer, Text.translatable("gui.thaumcraft_reborn.thaumonomicon.empty"),
                     x + 7, y + 12, 0xFF443322, false);
             return;
         }
 
         // Draw dependency paths first so the brass lines sit beneath the research seals.
-        for (ResearchEntry entry : research) {
+        int treeTop = y + 20;
+        for (ResearchEntry entry : visible) {
             if (entry.parentId().isEmpty()) continue;
-            ResearchEntry parent = research.stream()
+            ResearchEntry parent = visible.stream()
                     .filter(candidate -> candidate.id().equals(entry.parentId()))
                     .findFirst().orElse(null);
             if (parent == null) continue;
             int x1 = x + 20 + parent.gridX() * 49;
-            int y1 = y + 15 + parent.gridY() * 42;
+            int y1 = treeTop + 15 + parent.gridY() * 42;
             int x2 = x + 20 + entry.gridX() * 49;
-            int y2 = y + 15 + entry.gridY() * 42;
+            int y2 = treeTop + 15 + entry.gridY() * 42;
             drawTreeConnector(context, x1, y1, x2, y2);
         }
 
-        for (int index = 0; index < research.size(); index++) {
-            ResearchEntry entry = research.get(index);
+        for (int index = 0; index < visible.size(); index++) {
+            ResearchEntry entry = visible.get(index);
             int nodeX = x + 12 + entry.gridX() * 49;
-            int nodeY = y + 7 + entry.gridY() * 42;
+            int nodeY = treeTop + 7 + entry.gridY() * 42;
             boolean selected = index == selectedIndex;
             if (selected) {
                 context.fill(nodeX - 4, nodeY - 4, nodeX + 22, nodeY + 22, 0xFF8A6238);
@@ -149,7 +162,22 @@ public final class ThaumonomiconScreen extends Screen {
         }
         context.drawText(textRenderer,
                 Text.translatable("gui.thaumcraft_reborn.thaumonomicon.tree_hint"),
-                x + 6, y + 158, 0xFF6A5036, false);
+                x + 6, y + 176, 0xFF6A5036, false);
+    }
+
+    private void drawCategoryFilters(DrawContext context, int x, int y) {
+        String[] keys = {"all", "basics", "alchemy", "artifice"};
+        int[] widths = {27, 31, 31, 36};
+        int cursor = x + 4;
+        for (int i = 0; i < keys.length; i++) {
+            boolean active = categoryFilter == i;
+            context.fill(cursor, y + 3, cursor + widths[i], y + 17, 0xFF493222);
+            context.fill(cursor + 1, y + 4, cursor + widths[i] - 1, y + 16, active ? 0xFF76513C : 0xFFB79A6C);
+            context.drawCenteredTextWithShadow(textRenderer,
+                    Text.translatable("gui.thaumcraft_reborn.thaumonomicon.filter." + keys[i]),
+                    cursor + widths[i] / 2, y + 6, active ? 0xFFFFE7A8 : 0xFF38291D);
+            cursor += widths[i] + 1;
+        }
     }
 
     private void drawTreeConnector(DrawContext context, int x1, int y1, int x2, int y2) {
@@ -195,7 +223,9 @@ public final class ThaumonomiconScreen extends Screen {
     private void drawDetails(DrawContext context, int x, int y, int right) {
         if (selectedTab == 0) {
             if (research.isEmpty()) return;
-            ResearchEntry entry = research.get(selectedIndex);
+            List<ResearchEntry> visible = visibleResearch();
+            if (visible.isEmpty()) return;
+            ResearchEntry entry = visible.get(selectedIndex);
             boolean unlocked = entry.unlocked();
             context.drawText(textRenderer, Text.translatable(unlocked ? entry.titleKey()
                     : "gui.thaumcraft_reborn.thaumonomicon.locked")
@@ -288,10 +318,25 @@ public final class ThaumonomiconScreen extends Screen {
             if (selectedTab == 0) {
                 int treeX = left + 12;
                 int treeY = top + 64;
-                for (int index = 0; index < research.size(); index++) {
-                    ResearchEntry entry = research.get(index);
+                if (mouseY < treeY + 20) {
+                    int cursor = treeX + 4;
+                    int[] widths = {27, 31, 31, 36};
+                    for (int filter = 0; filter < widths.length; filter++) {
+                        if (mouseX >= cursor && mouseX < cursor + widths[filter]) {
+                            categoryFilter = filter;
+                            selectedIndex = 0;
+                            clampSelection();
+                            return true;
+                        }
+                        cursor += widths[filter] + 1;
+                    }
+                    return true;
+                }
+                List<ResearchEntry> visible = visibleResearch();
+                for (int index = 0; index < visible.size(); index++) {
+                    ResearchEntry entry = visible.get(index);
                     int nodeX = treeX + 12 + entry.gridX() * 49;
-                    int nodeY = treeY + 7 + entry.gridY() * 42;
+                    int nodeY = treeY + 20 + 7 + entry.gridY() * 42;
                     if (mouseX >= nodeX - 4 && mouseX <= nodeX + 22
                             && mouseY >= nodeY - 4 && mouseY <= nodeY + 22) {
                         selectedIndex = index;
