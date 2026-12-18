@@ -55,5 +55,10 @@
   "research.thaumcraft_reborn.first_scan.title": "First Steps",
   "research.thaumcraft_reborn.first_scan.description": "Your first successful scan has revealed the hidden properties of the world. Continue scanning blocks to learn their aspects.",
   "research.thaumcraft_reborn.primal_aspects.title": "Primal Aspects",
-  "research.thaumcraft_reborn.primal_aspects.description": "Six fundamental forces form the foundation of all aspects: Aer, Terra, Ignis, Aqua, Ordo and Perditio."
+  "research.thaumcraft_reborn.primal_aspects.description": "Six fundamental forces form the foundation of all aspects: Aer, Terra, Ignis, Aqua, Ordo and Perditio.",
+  "item.thaumcraft_reborn.thaumonomicon": "Thaumonomicon",
+  "block.thaumcraft_reborn.arcane_workbench": "Arcane Workbench",
+  "block.thaumcraft_reborn.research_table": "Research Table",
+  "block.thaumcraft_reborn.crucible": "Crucible",
+  "itemGroup.thaumcraft_reborn.thaumcraft": "Thaumcraft"
 }
