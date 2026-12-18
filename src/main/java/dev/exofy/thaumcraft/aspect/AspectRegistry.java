@@ -68,7 +68,7 @@ public final class AspectRegistry {
         compound("sensus", 0x80C0FF, AIR, getRequired("spiritus"));
         compound("humanus", 0xD08050, getRequired("bestia"), getRequired("cognitio"));
         compound("messis", 0xE0C000, getRequired("herba"), getRequired("humanus"));
-        compound("perf odio".replace(" ", ""), 0xC0A060, getRequired("humanus"), EARTH);
+        compound("perfodio", 0xC0A060, getRequired("humanus"), EARTH);
         compound("instrumentum", 0xC0A060, getRequired("humanus"), ORDER);
         compound("lucrum", 0xD4AF37, getRequired("humanus"), getRequired("fames"));
         compound("meto", 0xC0A000, getRequired("messis"), getRequired("instrumentum"));
