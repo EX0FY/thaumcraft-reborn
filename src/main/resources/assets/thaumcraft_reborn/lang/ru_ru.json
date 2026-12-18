@@ -89,6 +89,10 @@
   "research.thaumcraft_reborn.golemancy.title": "Големантия",
   "research.thaumcraft_reborn.golemancy.description": "Создание послушных магических помощников, способных выполнять простые задачи.",
   "gui.thaumcraft_reborn.thaumonomicon.tree_hint": "Выберите печать, чтобы прочесть запись.",
+  "gui.thaumcraft_reborn.thaumonomicon.filter.all": "Все",
+  "gui.thaumcraft_reborn.thaumonomicon.filter.basics": "Осн.",
+  "gui.thaumcraft_reborn.thaumonomicon.filter.alchemy": "Алх.",
+  "gui.thaumcraft_reborn.thaumonomicon.filter.artifice": "Рем." ,
   "gui.thaumcraft_reborn.category.alchemy": "Алхимия",
   "gui.thaumcraft_reborn.category.artifice": "Мистическое ремесло"
 }
