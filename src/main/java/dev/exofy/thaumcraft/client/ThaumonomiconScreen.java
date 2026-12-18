@@ -137,6 +137,15 @@ public final class ThaumonomiconScreen extends Screen {
             } else {
                 context.drawText(textRenderer, Text.literal("?"), nodeX + 5, nodeY + 3, 0xFF302A24, false);
             }
+
+            // Give every seal a compact caption; locked research remains concealed.
+            Text nodeLabel = entry.unlocked()
+                    ? Text.translatable(entry.titleKey())
+                    : Text.literal("???");
+            Text compactLabel = textRenderer.trimToWidth(nodeLabel, 46);
+            context.drawCenteredTextWithShadow(textRenderer, compactLabel,
+                    nodeX + 9, nodeY + 20,
+                    entry.unlocked() ? 0xFF493323 : 0xFF766B5B);
         }
         context.drawText(textRenderer,
                 Text.translatable("gui.thaumcraft_reborn.thaumonomicon.tree_hint"),
