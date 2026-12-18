@@ -6,6 +6,7 @@ import dev.exofy.thaumcraft.research.ScanCatalog;
 import dev.exofy.thaumcraft.research.ThaumcraftKnowledgeState;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemUsageContext;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
@@ -62,7 +63,7 @@ public final class ThaumometerItem extends Item {
     }
 
     @Override
-    public TypedActionResult<World> use(World world, PlayerEntity user, Hand hand) {
-        return TypedActionResult.pass(world);
+    public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
+        return TypedActionResult.pass(user.getStackInHand(hand));
     }
 }
