@@ -79,5 +79,16 @@
   "gui.thaumcraft_reborn.thaumonomicon.primal": "Primal aspect",
   "gui.thaumcraft_reborn.thaumonomicon.compound": "Compound aspect",
   "gui.thaumcraft_reborn.thaumonomicon.aspect_hint": "Scan blocks and items with the Thaumometer to expand this section.",
-  "gui.thaumcraft_reborn.category.basics": "Fundamentals"
+  "gui.thaumcraft_reborn.category.basics": "Fundamentals",
+  "research.thaumcraft_reborn.arcane_workbench.title": "Arcane Workbench",
+  "research.thaumcraft_reborn.arcane_workbench.description": "Study the craft of combining mundane materials with magical energy to create enchanted devices.",
+  "research.thaumcraft_reborn.crucible.title": "Crucible",
+  "research.thaumcraft_reborn.crucible.description": "An alchemical vessel that breaks items down into aspect essentia. Practical alchemy begins here.",
+  "research.thaumcraft_reborn.infusion.title": "Infusion",
+  "research.thaumcraft_reborn.infusion.description": "A ritual process that combines items and essentia to create powerful magical artifacts.",
+  "research.thaumcraft_reborn.golemancy.title": "Golemancy",
+  "research.thaumcraft_reborn.golemancy.description": "The art of creating obedient magical assistants capable of performing simple tasks.",
+  "gui.thaumcraft_reborn.thaumonomicon.tree_hint": "Select a seal to read its entry.",
+  "gui.thaumcraft_reborn.category.alchemy": "Alchemy",
+  "gui.thaumcraft_reborn.category.artifice": "Artifice"
 }
