@@ -65,5 +65,19 @@
   "message.thaumcraft_reborn.research_table.aspect_count": "В ваших записях %s открытых аспектов. В каталоге зарегистрировано: %s.",
   "message.thaumcraft_reborn.thaumonomicon.header": "Таумономикон — журнал исследований",
   "message.thaumcraft_reborn.thaumonomicon.no_research": "Исследования пока не открыты. Просканируйте блок и воспользуйтесь исследовательским столом.",
-  "message.thaumcraft_reborn.thaumonomicon.aspects": "Открытые аспекты: %s / %s"
+  "message.thaumcraft_reborn.thaumonomicon.aspects": "Открытые аспекты: %s / %s",
+  "gui.thaumcraft_reborn.thaumonomicon.subtitle": "Хроники исследований и скрытых аспектов",
+  "gui.thaumcraft_reborn.thaumonomicon.research": "Исследования",
+  "gui.thaumcraft_reborn.thaumonomicon.aspects": "Аспекты",
+  "gui.thaumcraft_reborn.thaumonomicon.empty": "Записей пока нет.",
+  "gui.thaumcraft_reborn.thaumonomicon.no_aspects": "Аспекты ещё не открыты.",
+  "gui.thaumcraft_reborn.thaumonomicon.locked": "????????",
+  "gui.thaumcraft_reborn.thaumonomicon.unlocked": "ИССЛЕДОВАНО",
+  "gui.thaumcraft_reborn.thaumonomicon.not_unlocked": "НЕ ИЗУЧЕНО",
+  "gui.thaumcraft_reborn.thaumonomicon.requirement": "Это знание пока скрыто. Продолжайте изучать мир и открывать новые аспекты.",
+  "gui.thaumcraft_reborn.thaumonomicon.category": "Раздел: %s",
+  "gui.thaumcraft_reborn.thaumonomicon.primal": "Первичный аспект",
+  "gui.thaumcraft_reborn.thaumonomicon.compound": "Составной аспект",
+  "gui.thaumcraft_reborn.thaumonomicon.aspect_hint": "Изучайте предметы и блоки таумометром, чтобы пополнять этот раздел.",
+  "gui.thaumcraft_reborn.category.basics": "Основы"
 }
