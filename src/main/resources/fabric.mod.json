@@ -4,7 +4,9 @@
   "version": "${version}",
   "name": "Thaumcraft Reborn",
   "description": "An independent Fabric reimplementation of the classic Thaumcraft 4.1 experience.",
-  "authors": ["EX0FY"],
+  "authors": [
+    "EX0FY"
+  ],
   "contact": {
     "sources": "https://github.com/EX0FY/thaumcraft-reborn"
   },
@@ -13,6 +15,9 @@
   "entrypoints": {
     "main": [
       "dev.exofy.thaumcraft.ThaumcraftReborn"
+    ],
+    "client": [
+      "dev.exofy.thaumcraft.client.ThaumcraftRebornClient"
     ]
   },
   "depends": {
