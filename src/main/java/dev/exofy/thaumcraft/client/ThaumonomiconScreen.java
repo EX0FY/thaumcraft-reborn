@@ -44,7 +44,7 @@ public final class ThaumonomiconScreen extends Screen {
     }
 
     private void clampSelection() {
-        int size = selectedTab == 0 ? research.size() : aspects.size();
+        int size = selectedTab == 0 ? research.size() : (int) aspects.stream().filter(AspectEntry::discovered).count();
         if (size == 0) selectedIndex = 0;
         else selectedIndex = Math.max(0, Math.min(selectedIndex, size - 1));
         scrollOffset = Math.max(0, Math.min(scrollOffset, Math.max(0, size - VISIBLE_ROWS)));
@@ -66,7 +66,7 @@ public final class ThaumonomiconScreen extends Screen {
         context.drawCenteredTextWithShadow(textRenderer, Text.literal("THAUMONOMICON")
                 .formatted(Formatting.DARK_PURPLE, Formatting.BOLD), left + PANEL_WIDTH / 2, top + 10, 0xFFF2DCA8);
         context.drawCenteredTextWithShadow(textRenderer, Text.translatable("gui.thaumcraft_reborn.thaumonomicon.subtitle")
-                .formatted(Formatting.DARK_BROWN), left + PANEL_WIDTH / 2, top + 24, 0xFF493323);
+                .formatted(Formatting.GOLD), left + PANEL_WIDTH / 2, top + 24, 0xFF493323);
 
         drawTab(context, left + 12, top + 39, 104, "gui.thaumcraft_reborn.thaumonomicon.research", selectedTab == 0);
         drawTab(context, left + 121, top + 39, 104, "gui.thaumcraft_reborn.thaumonomicon.aspects", selectedTab == 1);
