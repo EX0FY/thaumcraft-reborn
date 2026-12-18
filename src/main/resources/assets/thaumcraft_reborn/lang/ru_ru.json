@@ -50,5 +50,10 @@
   "item.thaumcraft_reborn.thaumometer": "Таумометр",
   "message.thaumcraft_reborn.scan.no_aspects": "Не удалось обнаружить аспекты.",
   "message.thaumcraft_reborn.scan.already_known": "Этот аспект уже изучен.",
-  "message.thaumcraft_reborn.scan.discovered": "Открыт аспект: %s"
+  "message.thaumcraft_reborn.scan.discovered": "Открыт аспект: %s",
+  "message.thaumcraft_reborn.research.unlocked": "Открыто исследование: %s",
+  "research.thaumcraft_reborn.first_scan.title": "Первые шаги",
+  "research.thaumcraft_reborn.first_scan.description": "Первое успешное сканирование раскрыло скрытые свойства мира. Продолжайте изучать блоки, чтобы открывать их аспекты.",
+  "research.thaumcraft_reborn.primal_aspects.title": "Первичные аспекты",
+  "research.thaumcraft_reborn.primal_aspects.description": "Шесть фундаментальных сил лежат в основе всех аспектов: Аэр, Терра, Игнис, Аква, Ордо и Пердитио."
 }
