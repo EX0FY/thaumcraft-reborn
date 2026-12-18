@@ -15,7 +15,8 @@ public final class ThaumonomiconScreen extends Screen {
     public record ResearchEntry(String id, String category, String titleKey,
                                 String descriptionKey, boolean unlocked) {}
     public record AspectEntry(String id, String translationKey, int color,
-                              boolean primal, boolean discovered) {}
+                              boolean primal, boolean discovered,
+                              String firstComponentKey, String secondComponentKey) {}
 
     private static final int PANEL_WIDTH = 340;
     private static final int PANEL_HEIGHT = 232;
@@ -187,9 +188,38 @@ public final class ThaumonomiconScreen extends Screen {
                     ? "gui.thaumcraft_reborn.thaumonomicon.primal"
                     : "gui.thaumcraft_reborn.thaumonomicon.compound"),
                     x, y + 42, 0xFF705337, false);
+
+            if (!entry.firstComponentKey().isEmpty() && !entry.secondComponentKey().isEmpty()) {
+                context.drawText(textRenderer,
+                        Text.translatable("gui.thaumcraft_reborn.thaumonomicon.composition"),
+                        x, y + 62, 0xFF493323, false);
+                drawComponent(context, entry.firstComponentKey(), x, y + 79);
+                context.drawText(textRenderer, Text.literal("+").formatted(Formatting.BOLD),
+                        x + 7, y + 101, 0xFF493323, false);
+                drawComponent(context, entry.secondComponentKey(), x, y + 117);
+                context.drawText(textRenderer,
+                        Text.translatable("gui.thaumcraft_reborn.thaumonomicon.composition_result"),
+                        x + 86, y + 92, 0xFF705337, false);
+                context.fill(x + 88, y + 109, x + 106, y + 127, 0xFF493222);
+                context.fill(x + 91, y + 112, x + 103, y + 124, 0xFF000000 | entry.color());
+            } else {
+                drawWrapped(context, Text.translatable("gui.thaumcraft_reborn.thaumonomicon.primal_hint"),
+                        x, y + 66, right - x, 0xFF3D3023);
+            }
             drawWrapped(context, Text.translatable("gui.thaumcraft_reborn.thaumonomicon.aspect_hint"),
-                    x, y + 62, right - x, 0xFF3D3023);
+                    x, y + 145, right - x, 0xFF3D3023);
         }
+    }
+
+    private void drawComponent(DrawContext context, String translationKey, int x, int y) {
+        AspectEntry component = aspects.stream()
+                .filter(aspect -> aspect.translationKey().equals(translationKey))
+                .findFirst().orElse(null);
+        int color = component == null ? 0xFF777777 : component.color();
+        context.fill(x, y, x + 18, y + 18, 0xFF493222);
+        context.fill(x + 3, y + 3, x + 15, y + 15, 0xFF000000 | color);
+        Text label = Text.translatable(translationKey);
+        context.drawText(textRenderer, label, x + 24, y + 5, 0xFF30251C, false);
     }
 
     private void drawWrapped(DrawContext context, Text text, int x, int y, int maxWidth, int color) {
