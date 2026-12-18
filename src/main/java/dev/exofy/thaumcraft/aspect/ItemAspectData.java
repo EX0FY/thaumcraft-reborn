@@ -2,6 +2,7 @@ package dev.exofy.thaumcraft.aspect;
 
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
+import net.minecraft.nbt.NbtElement;
 import net.minecraft.util.Identifier;
 
 /**
@@ -18,7 +19,7 @@ public final class ItemAspectData {
 
     public static AspectContainer get(ItemStack stack) {
         NbtCompound root = stack.getNbt();
-        if (root == null || !root.contains(ROOT_KEY, NbtCompound.COMPOUND_TYPE)) {
+        if (root == null || !root.contains(ROOT_KEY, NbtElement.COMPOUND_TYPE)) {
             return new AspectContainer();
         }
         return AspectContainer.fromNbt(root.getCompound(ROOT_KEY));
