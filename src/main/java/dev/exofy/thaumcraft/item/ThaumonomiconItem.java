@@ -2,7 +2,6 @@ package dev.exofy.thaumcraft.item;
 
 import dev.exofy.thaumcraft.aspect.Aspect;
 import dev.exofy.thaumcraft.aspect.AspectRegistry;
-import dev.exofy.thaumcraft.research.Research;
 import dev.exofy.thaumcraft.research.ResearchRegistry;
 import dev.exofy.thaumcraft.research.ThaumcraftKnowledgeState;
 import net.minecraft.entity.player.PlayerEntity;
@@ -39,7 +38,7 @@ public final class ThaumonomiconItem extends Item {
                 .formatted(Formatting.DARK_PURPLE, Formatting.BOLD), false);
 
         boolean hasResearch = false;
-        for (Research research : ResearchRegistry.entries()) {
+        for (ResearchRegistry.Research research : ResearchRegistry.entries()) {
             if (knowledge.hasResearch(user.getUuid(), research.id())) {
                 user.sendMessage(Text.literal("• ").formatted(Formatting.GOLD)
                         .append(Text.translatable(research.titleKey()).formatted(Formatting.YELLOW)), false);
