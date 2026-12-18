@@ -225,15 +225,15 @@ public final class ThaumonomiconScreen extends Screen {
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
+    public boolean mouseScrolled(double mouseX, double mouseY, double amount) {
         int left = (width - PANEL_WIDTH) / 2;
         int top = (height - PANEL_HEIGHT) / 2;
         if (mouseX >= left + 12 && mouseX < left + 145 &&
                 mouseY >= top + 64 && mouseY < top + PANEL_HEIGHT - 13) {
-            scrollOffset -= (int) Math.signum(verticalAmount);
+            scrollOffset -= (int) Math.signum(amount);
             clampSelection();
             return true;
         }
-        return super.mouseScrolled(mouseX, mouseY, horizontalAmount, verticalAmount);
+        return super.mouseScrolled(mouseX, mouseY, amount);
     }
 }
