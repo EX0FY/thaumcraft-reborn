@@ -78,7 +78,7 @@ tasks.register("generateThaumcraftTextures") {
                             if ((x+y)%6==0 && y>=3 && y<=12 && x>=2 && x<=13) color = colors[4]
                             break
                     }
-                    image.setRGB(x, y, 0xff000000 | color)
+                    image.setRGB(x, y, (int) (0xff000000L | (long) color))
                 }
             }
             def target = name in ["thaumometer", "thaumonomicon"] ? new File(itemDir, name + ".png") : new File(blockDir, name + ".png")
