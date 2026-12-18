@@ -55,5 +55,10 @@
   "research.thaumcraft_reborn.first_scan.title": "Первые шаги",
   "research.thaumcraft_reborn.first_scan.description": "Первое успешное сканирование раскрыло скрытые свойства мира. Продолжайте изучать блоки, чтобы открывать их аспекты.",
   "research.thaumcraft_reborn.primal_aspects.title": "Первичные аспекты",
-  "research.thaumcraft_reborn.primal_aspects.description": "Шесть фундаментальных сил лежат в основе всех аспектов: Аэр, Терра, Игнис, Аква, Ордо и Пердитио."
+  "research.thaumcraft_reborn.primal_aspects.description": "Шесть фундаментальных сил лежат в основе всех аспектов: Аэр, Терра, Игнис, Аква, Ордо и Пердитио.",
+  "item.thaumcraft_reborn.thaumonomicon": "Таумономикон",
+  "block.thaumcraft_reborn.arcane_workbench": "Мистический верстак",
+  "block.thaumcraft_reborn.research_table": "Исследовательский стол",
+  "block.thaumcraft_reborn.crucible": "Тигель",
+  "itemGroup.thaumcraft_reborn.thaumcraft": "Таумкрафт"
 }
