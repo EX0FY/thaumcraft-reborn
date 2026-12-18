@@ -95,10 +95,6 @@ processResources {
     }
 }
 
-tasks.named("sourcesJar") {
-    dependsOn tasks.named("generateThaumcraftTextures")
-}
-
 tasks.withType(JavaCompile).configureEach {
     it.options.release = 17
     it.options.encoding = "UTF-8"
@@ -108,6 +104,10 @@ java {
     withSourcesJar()
     sourceCompatibility = JavaVersion.VERSION_17
     targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.named("sourcesJar") {
+    dependsOn tasks.named("generateThaumcraftTextures")
 }
 
 jar {
