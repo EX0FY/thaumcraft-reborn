@@ -62,5 +62,8 @@
   "block.thaumcraft_reborn.crucible": "Crucible",
   "itemGroup.thaumcraft_reborn.thaumcraft": "Thaumcraft",
   "message.thaumcraft_reborn.research_table.need_scan": "Scan an aspect with the Thaumometer before using this table.",
-  "message.thaumcraft_reborn.research_table.aspect_count": "Your notes contain %s discovered aspects. The aspect catalogue lists %s."
+  "message.thaumcraft_reborn.research_table.aspect_count": "Your notes contain %s discovered aspects. The aspect catalogue lists %s.",
+  "message.thaumcraft_reborn.thaumonomicon.header": "Thaumonomicon — Research journal",
+  "message.thaumcraft_reborn.thaumonomicon.no_research": "No research has been unlocked yet. Scan a block and visit the Research Table.",
+  "message.thaumcraft_reborn.thaumonomicon.aspects": "Discovered aspects: %s / %s"
 }
