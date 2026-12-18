@@ -62,5 +62,8 @@
   "block.thaumcraft_reborn.crucible": "Тигель",
   "itemGroup.thaumcraft_reborn.thaumcraft": "Таумкрафт",
   "message.thaumcraft_reborn.research_table.need_scan": "Сначала изучите любой аспект с помощью таумометра.",
-  "message.thaumcraft_reborn.research_table.aspect_count": "В ваших записях %s открытых аспектов. В каталоге зарегистрировано: %s."
+  "message.thaumcraft_reborn.research_table.aspect_count": "В ваших записях %s открытых аспектов. В каталоге зарегистрировано: %s.",
+  "message.thaumcraft_reborn.thaumonomicon.header": "Таумономикон — журнал исследований",
+  "message.thaumcraft_reborn.thaumonomicon.no_research": "Исследования пока не открыты. Просканируйте блок и воспользуйтесь исследовательским столом.",
+  "message.thaumcraft_reborn.thaumonomicon.aspects": "Открытые аспекты: %s / %s"
 }
