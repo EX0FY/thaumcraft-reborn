@@ -3,6 +3,7 @@ package dev.exofy.thaumcraft.registry;
 import dev.exofy.thaumcraft.ThaumcraftReborn;
 import dev.exofy.thaumcraft.item.ThaumometerItem;
 import dev.exofy.thaumcraft.item.ThaumonomiconItem;
+import dev.exofy.thaumcraft.item.WandItem;
 import dev.exofy.thaumcraft.block.ResearchTableBlock;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.block.AbstractBlock;
@@ -22,6 +23,20 @@ public final class ModItems {
             new ThaumometerItem(new Item.Settings().maxCount(1).maxDamage(128)));
 
     public static final Item THAUMONOMICON = Registry.register(Registries.ITEM, ThaumcraftReborn.id("thaumonomicon"), new ThaumonomiconItem(new Item.Settings().maxCount(1)));
+
+    public static final Item WAND_ROD_WOOD = registerItem("wand_rod_wood");
+    public static final Item WAND_ROD_GREATWOOD = registerItem("wand_rod_greatwood");
+    public static final Item WAND_ROD_SILVERWOOD = registerItem("wand_rod_silverwood");
+    public static final Item WAND_CAP_IRON = registerItem("wand_cap_iron");
+    public static final Item WAND_CAP_GOLD = registerItem("wand_cap_gold");
+    public static final Item THAUMIUM_INGOT = registerItem("thaumium_ingot");
+    public static final Item WAND_CAP_THAUMIUM = registerItem("wand_cap_thaumium");
+    public static final Item WAND_WOOD_IRON = Registry.register(Registries.ITEM, ThaumcraftReborn.id("wand_wood_iron"),
+            new WandItem(new Item.Settings(), 25, 2));
+    public static final Item WAND_GREATWOOD_GOLD = Registry.register(Registries.ITEM, ThaumcraftReborn.id("wand_greatwood_gold"),
+            new WandItem(new Item.Settings(), 50, 3));
+    public static final Item WAND_SILVERWOOD_THAUMIUM = Registry.register(Registries.ITEM, ThaumcraftReborn.id("wand_silverwood_thaumium"),
+            new WandItem(new Item.Settings(), 100, 5));
     public static final Block ARCANE_WORKBENCH = registerBlock("arcane_workbench", Blocks.OAK_PLANKS);
     public static final Block RESEARCH_TABLE = Registry.register(Registries.BLOCK, ThaumcraftReborn.id("research_table"),
             new ResearchTableBlock(AbstractBlock.Settings.copy(Blocks.SPRUCE_PLANKS).strength(2.5f)));
@@ -40,6 +55,16 @@ public final class ModItems {
                     .entries((context, entries) -> {
                         entries.add(THAUMONOMICON);
                         entries.add(THAUMOMETER);
+                        entries.add(WAND_ROD_WOOD);
+                        entries.add(WAND_ROD_GREATWOOD);
+                        entries.add(WAND_ROD_SILVERWOOD);
+                        entries.add(WAND_CAP_IRON);
+                        entries.add(WAND_CAP_GOLD);
+                        entries.add(THAUMIUM_INGOT);
+                        entries.add(WAND_CAP_THAUMIUM);
+                        entries.add(WAND_WOOD_IRON);
+                        entries.add(WAND_GREATWOOD_GOLD);
+                        entries.add(WAND_SILVERWOOD_THAUMIUM);
                         entries.add(ARCANE_WORKBENCH);
                         entries.add(RESEARCH_TABLE);
                         entries.add(CRUCIBLE);
